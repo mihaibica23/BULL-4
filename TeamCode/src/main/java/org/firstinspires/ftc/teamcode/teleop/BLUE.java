@@ -19,16 +19,17 @@ import org.firstinspires.ftc.teamcode.robot.variabile;
 @TeleOp(name="BLUE")
 
 public class BLUE extends LinearOpMode {
-    private double X_COS=1.635;
-    private double Y_COS=0;
     public void runOpMode() throws InterruptedException {
+
+        double X_COS=1.635;
+        double Y_COS=0;
+        double VITEZA_LANSARE=0;
+        double bara_pos = 0.325;
 
         hardware.initializare(hardwareMap);
 
         pinpoint.resetPosAndIMU();
         pinpoint.recalibrateIMU();hardware.ring.setPosition(1);
-
-        double bara_pos = 0.325;
 
         variabile.stare stare= variabile.stare.IDLE;
         waitForStart();
@@ -40,20 +41,6 @@ public class BLUE extends LinearOpMode {
             drive.drive_RC(-gamepad1.right_stick_x,gamepad1.right_stick_y,-gamepad1.left_stick_x, hardware.fs, hardware.fd, hardware.ss, hardware.sd);
             hardware.ring.setPosition(tureta.calculator_unghi(X_COS,Y_COS, pinpoint.getHeading(AngleUnit.RADIANS), pinpoint.getPosX(DistanceUnit.METER),pinpoint.getPosY(DistanceUnit.METER)));
 
-
-            //LOGICA STARI
-            /*switch(stare){
-                case IDLE:
-
-                    break;
-                case variabile.stare.PREP:
-                    break;
-                case variabile.stare.SHOOT:
-                    break;
-            }*/
-            //functii.transfer(1);
-            //functii.shooters(1);
-
             last.bumper_left = current.bumper_left;
             current.bumper_left = gamepad1.left_bumper;
             if(current.bumper_left && !last.bumper_left){
@@ -62,9 +49,42 @@ public class BLUE extends LinearOpMode {
             }
 
             functii.bara(bara_pos);
-            functii.shooters(0.8);
-            functii.transfer(1);
             functii.intake(gamepad1.right_trigger-gamepad1.left_trigger);
+
+            //LOGICA STARI
+            switch(stare){
+                case IDLE:
+                    functii.intake(gamepad1.right_trigger-gamepad1.left_trigger);
+                    bara_pos = 1;
+                    functii.shooters(0.5);
+                    break;
+                case PREP:
+
+                    break;
+                case SHOOT:
+                    break;
+            }
+
+            //SCHIMBARE STARI
+            last.cross= current.cross;
+            current.cross = gamepad1.cross;
+            if(current.cross && !last.cross)
+            {
+                switch (stare){
+                    case IDLE:
+                        stare = variabile.stare.PREP;
+                        break;
+                    case PREP:
+                        stare = variabile.stare.SHOOT;
+                }
+            }
+
+            //ANULARE STARE
+            last.circle = current.circle;
+            current.circle = gamepad1.circle;
+            if(current.circle && !last.circle) stare = variabile.stare.IDLE;
+
+
 
             telemetry.addData("X: ", pinpoint.getPosX(DistanceUnit.METER));
             telemetry.addData("Y: ", pinpoint.getPosY(DistanceUnit.METER));
