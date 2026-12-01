@@ -190,7 +190,7 @@ public class BLUE_AUTO extends LinearOpMode {
         {
             telemetry.addData("VELOCITY:", hardware_auto.shooterS.getVelocity());
             if(timer.seconds()>0.4){
-            functii_auto.shooters(1200);
+            functii_auto.shooters(1210); //
             functii_auto.intake(1);
             functii_auto.transfer(1);}
             telemetry.update();
@@ -208,7 +208,7 @@ public class BLUE_AUTO extends LinearOpMode {
         {
             telemetry.addData("VELOCITY:", hardware_auto.shooterS.getVelocity());
             if(timer.seconds()>5){
-            functii_auto.shooters(1530);
+            functii_auto.shooters(1545);
             functii_auto.intake(1);
             functii_auto.transfer(1);}
             telemetry.update();
