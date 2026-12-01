@@ -5,7 +5,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 
 
 public class tureta {
-    static double RATIE = 1 / 1.37;
+    static double RATIE = 1;
     static double TICKS_PER_GRADE = 0.0033;
 
     public static double calculator_unghi(double X_COS, double Y_COS, double HEADING, double PosX, double PosY) {

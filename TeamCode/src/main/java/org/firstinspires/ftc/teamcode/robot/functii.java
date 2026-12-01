@@ -11,12 +11,16 @@ public class functii {
 
     public static void shooters(double power)
     {
-        hardware.shooterS.setPower(power);
-        hardware.shooterD.setPower(-power);
+        hardware.shooterS.setVelocity(power);
+        hardware.shooterD.setVelocity(-power);
     }
 
     public static void bara(double unghi){
         hardware.baraD.setPosition(unghi);
         hardware.baraS.setPosition(unghi);
+    }
+    public static void consent(double unghi)
+    {
+        hardware.consent.setPosition(unghi);
     }
 }

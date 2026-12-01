@@ -4,6 +4,8 @@ import static org.firstinspires.ftc.teamcode.robot.hardware.pinpoint;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
@@ -29,13 +31,17 @@ public class BLUE extends LinearOpMode {
         hardware.initializare(hardwareMap);
 
         pinpoint.resetPosAndIMU();
-        pinpoint.recalibrateIMU();hardware.ring.setPosition(1);
-
+        pinpoint.recalibrateIMU();hardware.ring.setPosition(0.5);
+        PIDFCoefficients coeficienti = new PIDFCoefficients(410,0,0,15.9);
+        hardware.shooterD.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER,coeficienti);
+        hardware.shooterS.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER,coeficienti);
         variabile.stare stare= variabile.stare.IDLE;
         waitForStart();
 
         while(opModeIsActive() && !isStopRequested())
         {
+            hardware.shooterD.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER,coeficienti);
+            hardware.shooterS.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER,coeficienti);
             pinpoint.update();
             //DRIVE
             drive.drive_RC(-gamepad1.right_stick_x,gamepad1.right_stick_y,-gamepad1.left_stick_x, hardware.fs, hardware.fd, hardware.ss, hardware.sd);
@@ -50,20 +56,24 @@ public class BLUE extends LinearOpMode {
 
             functii.bara(bara_pos);
             functii.intake(gamepad1.right_trigger-gamepad1.left_trigger);
-
+            functii.transfer(gamepad1.right_trigger);
             //LOGICA STARI
             switch(stare){
                 case IDLE:
-                    functii.intake(gamepad1.right_trigger-gamepad1.left_trigger);
-                    bara_pos = 1;
-                    functii.shooters(0.5);
+                    //functii.intake(gamepad1.right_trigger-gamepad1.left_trigger);
+                    //functii.transfer(gamepad1.right_trigger);
+                    //functii.consent(1);
+                    //functii.shooters(1100);
                     break;
                 case PREP:
-
+                    //functii.shooters(1400);
                     break;
                 case SHOOT:
                     break;
             }
+
+            functii.shooters(variabile.lansare);
+
 
             //SCHIMBARE STARI
             last.cross= current.cross;
@@ -89,6 +99,8 @@ public class BLUE extends LinearOpMode {
             telemetry.addData("X: ", pinpoint.getPosX(DistanceUnit.METER));
             telemetry.addData("Y: ", pinpoint.getPosY(DistanceUnit.METER));
             telemetry.addData("HEADING: ", pinpoint.getHeading(AngleUnit.RADIANS));
+            telemetry.addData("VELOCITY: ", hardware.shooterS.getVelocity());
+            telemetry.addData("ASKED: ", variabile.lansare);
             telemetry.update();
 
 

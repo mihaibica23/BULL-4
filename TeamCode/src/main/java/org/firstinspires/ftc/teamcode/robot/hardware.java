@@ -58,6 +58,10 @@ public class hardware {
         ring.setDirection(Servo.Direction.REVERSE);
         baraD.setDirection(Servo.Direction.REVERSE);
 
+        //RULARE PE ENCODER
+        shooterD.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        shooterS.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+
         pinpoint = hardwareMap.get(GoBildaPinpointDriver.class, "pin");
         pinpoint.setOffsets(-85.427,-66.596, DistanceUnit.MM);
         pinpoint.setEncoderResolution(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_4_BAR_POD);
